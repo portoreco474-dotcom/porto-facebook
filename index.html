@@ -1,215 +1,141 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07140d">
-<title>PORTO FACEBOOK</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-:root{--bg:#07110c;--panel:#101d15;--panel2:#14251b;--line:#263b2d;--green:#22c55e;--text:#eff8f1;--muted:#9ab0a0;--red:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:#05210e;font-weight:750}
-input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b1710;color:var(--text)}
-a{color:#86efac}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.7}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 70px #0007}
-.logo{font-size:25px;font-weight:900;letter-spacing:.5px}.green{color:var(--green)}.field{margin:16px 0}.field label{display:block;margin-bottom:7px;color:var(--muted);font-size:13px}
-#app{min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px max(18px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#0b1710;position:sticky;top:0;z-index:5}
-.layout{max-width:1200px;margin:auto;padding:22px 16px;display:grid;grid-template-columns:220px 1fr;gap:18px}
-nav{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content;position:sticky;top:88px}
-nav button{display:block;width:100%;text-align:right;background:transparent;color:var(--muted);margin:3px 0}
-nav button.active,nav button:hover{background:#183322;color:#d9fbe2}
-main{min-width:0}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 14px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
-.card small{color:var(--muted)}.value{font-size:27px;font-weight:850;margin-top:7px;direction:ltr;text-align:right}
-.panel{margin-bottom:14px}.panelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.page{display:none}.page.active{display:block}.status{padding:10px 12px;border-radius:10px;background:#14251b;color:#b9f6c9;margin:12px 0}
-.status.error{background:#35151d;color:#fecdd3}.chartbox{height:280px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.url{direction:ltr;text-align:left}
-footer{text-align:center;padding:25px;color:var(--muted)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(3,1fr)}nav button{text-align:center}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.panelgrid{grid-template-columns:1fr}.top{padding:14px}.cards{gap:8px}.card{padding:13px}.value{font-size:22px}nav{grid-template-columns:repeat(2,1fr)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07140d">
+  <title>PORTO-FACEBOOK</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#07140d;--panel:#102219;--panel2:#142c1e;--green:#20c46b;--text:#f3fff7;--muted:#a9c3b2;--line:#284735;--red:#ff7777}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#153b27 0,#07140d 48%);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}
+    .wrap{width:min(1100px,94%);margin:auto;padding:28px 0 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#27db7c,#08743b);display:grid;place-items:center;font-weight:900;color:#052111;font-size:22px;box-shadow:0 8px 30px #20c46b33}
+    h1{font-size:clamp(23px,4vw,34px);margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+    .pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px}
+    .panel{background:linear-gradient(145deg,#102219f2,#0d1c14f2);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003;margin-bottom:18px}
+    .panel h2{font-size:19px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.num{font-size:27px;font-weight:800;margin-top:8px;direction:ltr;text-align:right}
+    .row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:190px}label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
+    input{width:100%;background:#07140d;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--green)}
+    button{border:0;border-radius:11px;padding:12px 18px;background:var(--green);color:#062012;font-weight:800;font:inherit;cursor:pointer}button.secondary{background:#203d2c;color:var(--text);border:1px solid var(--line)}button.danger{background:#522626;color:#ffecec}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.notice{color:var(--muted);font-size:13px;line-height:1.8}.status{padding:11px 13px;border-radius:11px;background:#10291b;color:#b9f6d0;border:1px solid #28583b;margin-top:12px;white-space:pre-wrap}.status.err{background:#351919;color:#ffd1d1;border-color:#703232}
+    .hidden{display:none!important}.foot{text-align:center;color:#7f9b89;font-size:12px;margin-top:25px}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.num{font-size:22px}}
+  </style>
 </head>
 <body>
-<section id="login">
-  <div class="loginbox">
-    <div class="logo">PORTO <span class="green">FACEBOOK</span></div>
-    <h2 style="margin-top:22px">دخول المدير</h2>
-    <p class="muted small">أدخل بريد المدير وكلمة المرور الخاصة بحساب الدخول إلى PORTO FACEBOOK.</p>
-    <form id="loginForm">
-      <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com" required></div>
-      <div class="field"><label for="password">كلمة السر</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة السر" required></div>
-      <button id="loginButton" type="submit" style="width:100%">دخول</button>
-    </form>
-    <div id="loginMsg" class="status small">يلزم إعداد Supabase وتفعيل حساب المدير قبل تسجيل الدخول.</div>
-    <p class="small muted">هذه كلمة مرور حساب Supabase الخاص بالموقع، وليست كلمة مرور Facebook.</p>
-  </div>
-</section>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">P</div><div><h1>PORTO-FACEBOOK</h1><div class="sub">لوحة متابعة إحصائيات صفحتك</div></div></div>
+    <div class="pill" id="connection">غير متصل</div>
+  </header>
 
-<section id="app" class="hidden">
-<header class="top">
-  <div><div class="logo">PORTO <span class="green">FACEBOOK</span></div><div class="small muted">لوحة مراقبة الصفحة</div></div>
-  <div class="row" style="flex:0 1 auto"><span id="lastUpdated" class="small muted">لم يتم التحديث بعد</span><button id="refresh">تحديث الآن</button><button id="logout" style="background:#263b2d;color:#eff8f1">خروج</button></div>
-</header>
-<div class="layout">
-<nav id="nav">
-  <button class="active" data-page="overview">⌂ الرئيسية</button>
-  <button data-page="connect">↗ ربط الصفحة</button>
-  <button data-page="followers">♙ المتابعون</button>
-  <button data-page="views">◉ المشاهدات</button>
-  <button data-page="engagement">♥ التفاعلات</button>
-  <button data-page="comments">▤ التعليقات</button>
-</nav>
-<main>
-<section id="overview" class="page active">
-  <div class="heading"><h1>نظرة عامة</h1><span class="small muted">الصفحة: Rbi3ovech07</span></div>
-  <div class="cards">
-    <div class="card"><small>المتابعون</small><div class="value" id="vFollowers">—</div></div>
-    <div class="card"><small>المشاهدات</small><div class="value" id="vViews">—</div></div>
-    <div class="card"><small>التفاعلات</small><div class="value" id="vEngagement">—</div></div>
-    <div class="card"><small>التعليقات</small><div class="value" id="vComments">—</div></div>
-  </div>
-  <div class="panel"><h2>تطور إحصائيات الصفحة</h2><div class="chartbox"><canvas id="overviewChart"></canvas></div></div>
-  <div id="dataStatus" class="status small">لم يتم الاتصال بمصدر الإحصائيات بعد.</div>
-</section>
-<section id="connect" class="page">
-  <div class="heading"><h1>ربط صفحة Facebook</h1></div>
-  <div class="panel">
-    <h2>الصفحة المعتمدة</h2>
-    <label class="small muted">رابط صفحتك</label>
-    <input class="url" id="pageUrl" value="https://www.facebook.com/Rbi3ovech07" readonly>
-    <p><a href="https://www.facebook.com/Rbi3ovech07" target="_blank" rel="noopener">فتح الصفحة على Facebook ↗</a></p>
-    <div class="status small">الرابط محفوظ. جلب الإحصائيات يحتاج ربط Meta الرسمي من خلال خادم آمن وصلاحيات الصفحة.</div>
-  </div>
-  <div class="panel"><h2>حالة الربط</h2><p class="muted small">لن يتم وضع Page Access Token داخل هذا الملف. يجب حفظه في الخادم فقط، ثم يرسل الخادم الإحصائيات المسموح بها إلى هذه اللوحة.</p><div id="apiStatus" class="status small">مصدر البيانات غير مضبوط.</div></div>
-</section>
-<section id="followers" class="page">
-  <div class="heading"><h1>إحصائيات المتابعين</h1></div>
-  <div class="cards"><div class="card"><small>العدد الحالي</small><div class="value" id="fFollowers">—</div></div></div>
-  <div class="panel"><h2>نمو المتابعين</h2><div class="chartbox"><canvas id="followersChart"></canvas></div></div>
-</section>
-<section id="views" class="page">
-  <div class="heading"><h1>إحصائيات المشاهدات</h1></div>
-  <div class="cards"><div class="card"><small>إجمالي المشاهدات المتاح</small><div class="value" id="fViews">—</div></div></div>
-  <div class="panel"><h2>المشاهدات عبر الزمن</h2><div class="chartbox"><canvas id="viewsChart"></canvas></div></div>
-</section>
-<section id="engagement" class="page">
-  <div class="heading"><h1>إحصائيات التفاعلات</h1></div>
-  <div class="cards"><div class="card"><small>إجمالي التفاعلات المتاح</small><div class="value" id="fEngagement">—</div></div></div>
-  <div class="panel"><h2>التفاعلات عبر الزمن</h2><div class="chartbox"><canvas id="engagementChart"></canvas></div></div>
-</section>
-<section id="comments" class="page">
-  <div class="heading"><h1>إحصائيات التعليقات</h1></div>
-  <div class="cards"><div class="card"><small>إجمالي التعليقات المتاح</small><div class="value" id="fComments">—</div></div></div>
-  <div class="panel"><h2>التعليقات عبر الزمن</h2><div class="chartbox"><canvas id="commentsChart"></canvas></div></div>
-</section>
-</main>
+  <section class="panel" id="authPanel">
+    <h2>تسجيل الدخول</h2>
+    <p class="notice">أنشئ حساباً خاصاً بك أو سجّل الدخول. لا تشارك كلمة المرور أو مفاتيح الإدارة مع أي شخص.</p>
+    <div class="row">
+      <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
+    </div>
+    <div class="actions"><button id="signIn">دخول</button><button class="secondary" id="signUp">إنشاء حساب</button></div>
+    <div id="authMsg" class="status hidden"></div>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center"><h2>إحصائيات الصفحة</h2><span class="pill" id="updated">لم يتم التحديث بعد</span></div>
+      <div class="grid">
+        <div class="stat"><small>المتابعون</small><div class="num" id="followers">0</div></div>
+        <div class="stat"><small>الإعجابات</small><div class="num" id="likes">0</div></div>
+        <div class="stat"><small>المنشورات</small><div class="num" id="posts">0</div></div>
+        <div class="stat"><small>التفاعلات</small><div class="num" id="reactions">0</div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>تحديث الأرقام</h2>
+      <p class="notice">أدخل الأرقام التي حصلت عليها من إحصائيات صفحتك. هذه الخانات لا تسحب بيانات Facebook تلقائياً؛ جلب البيانات الحقيقية يحتاج ربطاً رسمياً عبر Meta Graph API وصلاحيات الصفحة.</p>
+      <div class="row">
+        <div class="field"><label for="fInput">عدد المتابعين</label><input id="fInput" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="lInput">عدد الإعجابات</label><input id="lInput" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="pInput">عدد المنشورات</label><input id="pInput" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="rInput">عدد التفاعلات</label><input id="rInput" type="number" min="0" step="1" value="0"></div>
+      </div>
+      <div class="actions"><button id="saveStats">حفظ الإحصائيات</button><button class="secondary" id="refresh">إعادة تحميل</button><button class="danger" id="signOut">تسجيل الخروج</button></div>
+      <div id="appMsg" class="status hidden"></div>
+    </section>
+  </main>
+  <div class="foot">PORTO-FACEBOOK · بياناتك محفوظة في مشروع Supabase الخاص بك</div>
 </div>
-<footer>PORTO FACEBOOK · البيانات الحقيقية تظهر بعد إعداد اتصال Meta الرسمي</footer>
-</section>
-
 <script>
-/*
-  إعدادات مطلوبة قبل النشر:
-  1) ضع Supabase Project URL و anon key هنا (مفتاح anon فقط، لا تضع service_role).
-  2) ضع بريد المدير المسموح به.
-  3) أنشئ API خلفياً آمناً في STATS_API_URL. يجب أن يتحقق من JWT للمستخدم
-     وأن يتحقق من أن البريد هو بريد المدير، ثم يستدعي Meta Graph API من الخادم.
-  4) لا تضع Page Access Token أو App Secret في هذا الملف أبداً.
-*/
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL";
-const STATS_API_URL = "YOUR_SECURE_STATS_ENDPOINT";
-const PAGE_URL = "https://www.facebook.com/Rbi3ovech07";
-const AUTO_REFRESH_MS = 5 * 60 * 1000;
-
-const $ = id => document.getElementById(id);
-let supabaseClient = null, charts = {};
-const blank = "—";
-function fmt(v){return Number.isFinite(Number(v))?Number(v).toLocaleString("en-US"):blank}
-function msg(el,text,error=false){el.textContent=text;el.classList.toggle("error",error)}
-function configReady(){return ![SUPABASE_URL,SUPABASE_ANON_KEY,ADMIN_EMAIL].some(x=>x.startsWith("YOUR_"))}
-if(configReady() && window.supabase) supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
-$("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const email=$("email").value.trim().toLowerCase();
-  const password=$("password").value;
-  if(!supabaseClient){msg($("loginMsg"),"إعدادات Supabase غير مكتملة. يلزم إعداد المشروع أولاً.",true);return}
-  if(!ADMIN_EMAIL || ADMIN_EMAIL.startsWith("YOUR_")){msg($("loginMsg"),"لم يتم تحديد بريد المدير في إعدادات الموقع بعد.",true);return}
-  if(email!==ADMIN_EMAIL.toLowerCase()){msg($("loginMsg"),"هذا البريد غير مصرح له بالدخول.",true);return}
-  const button=$("loginButton");button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
-  try{
-    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-    if(error) throw error;
-    msg($("loginMsg"),"تم تسجيل الدخول بنجاح.");
-  }catch(error){msg($("loginMsg"),error.message||"تعذر تسجيل الدخول. تحقق من البريد وكلمة السر.",true)}
-  finally{button.disabled=false;button.textContent="دخول"}
-});
-$("logout").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden")};
-$("nav").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-page]");if(!b)return;
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));
-  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));
-});
-function makeChart(id,label,labels,values){
-  const canvas=$(id);if(!canvas)return;
-  if(charts[id])charts[id].destroy();
-  charts[id]=new Chart(canvas,{type:"line",data:{labels,datasets:[{label,data:values,borderColor:"#22c55e",backgroundColor:"rgba(34,197,94,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#eff8f1"}}},scales:{x:{ticks:{color:"#9ab0a0"},grid:{color:"#263b2d"}},y:{beginAtZero:true,ticks:{color:"#9ab0a0"},grid:{color:"#263b2d"}}}}});
-}
-function showData(d){
-  const keys=["followers","views","interactions","comments"];
-  $("vFollowers").textContent=$("fFollowers").textContent=fmt(d.followers);
-  $("vViews").textContent=$("fViews").textContent=fmt(d.views);
-  $("vEngagement").textContent=$("fEngagement").textContent=fmt(d.interactions);
-  $("vComments").textContent=$("fComments").textContent=fmt(d.comments);
-  const h=Array.isArray(d.history)?d.history:[];
-  const labels=h.map(x=>x.date||"");
-  const values=k=>h.map(x=>Number(x[k]||0));
-  makeChart("overviewChart","المتابعون",labels,values("followers"));
-  makeChart("followersChart","المتابعون",labels,values("followers"));
-  makeChart("viewsChart","المشاهدات",labels,values("views"));
-  makeChart("engagementChart","التفاعلات",labels,values("interactions"));
-  makeChart("commentsChart","التعليقات",labels,values("comments"));
-  const stamp=d.lastUpdated?new Date(d.lastUpdated):new Date();
-  $("lastUpdated").textContent="آخر تحديث: "+stamp.toLocaleString("ar-MA");
-}
-async function refreshStats(){
-  if(!supabaseClient||STATS_API_URL.startsWith("YOUR_")){msg($("dataStatus"),"التحديث الحقيقي غير مفعّل: يلزم إعداد Supabase وخادم Meta الآمن.",true);msg($("apiStatus"),"مصدر البيانات غير مضبوط.",true);return}
-  try{
-    const {data:{session}}=await supabaseClient.auth.getSession();
-    if(!session){$("app").classList.add("hidden");$("login").classList.remove("hidden");return}
-    const res=await fetch(STATS_API_URL,{headers:{Authorization:"Bearer "+session.access_token}});
-    if(!res.ok)throw new Error("تعذر جلب البيانات ("+res.status+")");
-    const payload=await res.json();
-    if(!payload||typeof payload!=="object")throw new Error("صيغة بيانات غير صحيحة");
-    showData(payload);
-    msg($("dataStatus"),"تم جلب أحدث البيانات التي تتيحها Meta بنجاح.");
-    msg($("apiStatus"),"الاتصال بالخادم يعمل.");
-  }catch(err){msg($("dataStatus"),err.message||"فشل التحديث",true)}
-}
-$("refresh").onclick=refreshStats;
-async function start(){
-  if(!supabaseClient)return;
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  if(session){
-    const email=(session.user.email||"").toLowerCase();
-    if(email!==ADMIN_EMAIL.toLowerCase()){await supabaseClient.auth.signOut();return}
-    $("login").classList.add("hidden");$("app").classList.remove("hidden");refreshStats();
-    setInterval(refreshStats,AUTO_REFRESH_MS);
+(() => {
+  // رابط مشروعك معروف من عنوان لوحة Supabase. أضف anon public key مكان النص أدناه.
+  const SUPABASE_URL = "https://gqgxaqvlmygujbktbjkn.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_C_VnDPX-qnBC4Ng7PmtqJA_KZN4dXws";
+  const $ = id => document.getElementById(id);
+  const show = (el, msg, error=false) => { el.textContent=msg; el.classList.remove("hidden"); el.classList.toggle("err",error); };
+  const hide = el => el.classList.add("hidden");
+  const validConfig = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_");
+  if (!window.supabase || !validConfig) {
+    $("connection").textContent = "ينتظر مفتاح Supabase";
+    show($("authMsg"), "أكمل الإعداد: افتح Supabase > Project Settings > API Keys، وانسخ مفتاح publishable (أو anon القديم) وضعه مكان sb_publishable_C_VnDPX-qnBC4Ng7PmtqJA_KZN4dXws في هذا الملف. لا تستخدم service_role أو secret key.", true);
+    return;
   }
-  supabaseClient.auth.onAuthStateChange((_event,session)=>{
-    if(session&&(session.user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()){
-      $("login").classList.add("hidden");$("app").classList.remove("hidden");refreshStats();
-    }else if(!session){$("app").classList.add("hidden");$("login").classList.remove("hidden")}
-  });
-}
-start();
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let currentRow = null;
+
+  async function loadStats() {
+    const {data:userData,error:userError}=await client.auth.getUser();
+    if(userError || !userData.user) return;
+    const {data,error}=await client.from("facebook_stats").select("*").eq("user_id",userData.user.id).order("created_at",{ascending:false}).limit(1);
+    if(error) throw error;
+    currentRow=data && data.length ? data[0] : null;
+    const v=currentRow || {followers_count:0,likes_count:0,posts_count:0,reactions_count:0};
+    $("followers").textContent=Number(v.followers_count||0).toLocaleString("en-US");
+    $("likes").textContent=Number(v.likes_count||0).toLocaleString("en-US");
+    $("posts").textContent=Number(v.posts_count||0).toLocaleString("en-US");
+    $("reactions").textContent=Number(v.reactions_count||0).toLocaleString("en-US");
+    $("fInput").value=v.followers_count||0; $("lInput").value=v.likes_count||0;
+    $("pInput").value=v.posts_count||0; $("rInput").value=v.reactions_count||0;
+    $("updated").textContent=currentRow?.last_updated ? "آخر تحديث: "+new Date(currentRow.last_updated).toLocaleString("ar") : "لا توجد بيانات محفوظة";
+  }
+  async function syncSession() {
+    const {data:{session}}=await client.auth.getSession();
+    $("authPanel").classList.toggle("hidden",!!session);
+    $("dashboard").classList.toggle("hidden",!session);
+    $("connection").textContent=session ? "متصل بحسابك" : "غير متصل";
+    if(session) { try { await loadStats(); } catch(e) { show($("appMsg"),"تعذر تحميل البيانات: "+e.message,true); } }
+  }
+  $("signIn").onclick=async()=>{
+    hide($("authMsg"));
+    const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error) show($("authMsg"),error.message,true); else await syncSession();
+  };
+  $("signUp").onclick=async()=>{
+    hide($("authMsg"));
+    const {data,error}=await client.auth.signUp({email:$("email").value.trim(),password:$("password").value});
+    if(error) show($("authMsg"),error.message,true);
+    else show($("authMsg"),data.session?"تم إنشاء الحساب وتسجيل الدخول.":"تم إرسال رسالة تأكيد إلى بريدك الإلكتروني إذا كان تأكيد البريد مفعلاً.");
+    await syncSession();
+  };
+  $("saveStats").onclick=async()=>{
+    try{
+      const vals=["fInput","lInput","pInput","rInput"].map(id=>Number($(id).value));
+      if(vals.some(v=>!Number.isSafeInteger(v)||v<0)) throw new Error("أدخل أعداداً صحيحة غير سالبة.");
+      const {data:{user},error:ue}=await client.auth.getUser(); if(ue||!user) throw new Error("سجّل الدخول أولاً.");
+      const payload={user_id:user.id,followers_count:vals[0],likes_count:vals[1],posts_count:vals[2],reactions_count:vals[3],last_updated:new Date().toISOString()};
+      let result;
+      if(currentRow) result=await client.from("facebook_stats").update(payload).eq("id",currentRow.id).select().single();
+      else result=await client.from("facebook_stats").insert(payload).select().single();
+      if(result.error) throw result.error;
+      currentRow=result.data; await loadStats(); show($("appMsg"),"تم حفظ الإحصائيات بنجاح.");
+    }catch(e){show($("appMsg"),"تعذر الحفظ: "+e.message,true);}
+  };
+  $("refresh").onclick=async()=>{try{await loadStats();show($("appMsg"),"تم تحديث العرض من قاعدة البيانات.");}catch(e){show($("appMsg"),e.message,true);}};
+  $("signOut").onclick=async()=>{const {error}=await client.auth.signOut();if(error)show($("appMsg"),error.message,true);else{hide($("appMsg"));await syncSession();}};
+  client.auth.onAuthStateChange(()=>syncSession());
+  syncSession();
+})();
 </script>
 </body>
 </html>
