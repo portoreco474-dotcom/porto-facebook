@@ -39,11 +39,14 @@ footer{text-align:center;padding:25px;color:var(--muted)}
   <div class="loginbox">
     <div class="logo">PORTO <span class="green">FACEBOOK</span></div>
     <h2 style="margin-top:22px">دخول المدير</h2>
-    <p class="muted small">هذه لوحة خاصة. أدخل بريد المدير لتصلك رسالة دخول آمنة.</p>
-    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-    <button id="sendLink" style="width:100%">إرسال رابط الدخول</button>
-    <div id="loginMsg" class="status small">يلزم إعداد Supabase قبل تفعيل تسجيل الدخول.</div>
-    <p class="small muted">لا تضع كلمة مرور Facebook أو رمز Meta هنا.</p>
+    <p class="muted small">أدخل بريد المدير وكلمة المرور الخاصة بحساب الدخول إلى PORTO FACEBOOK.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com" required></div>
+      <div class="field"><label for="password">كلمة السر</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة السر" required></div>
+      <button id="loginButton" type="submit" style="width:100%">دخول</button>
+    </form>
+    <div id="loginMsg" class="status small">يلزم إعداد Supabase وتفعيل حساب المدير قبل تسجيل الدخول.</div>
+    <p class="small muted">هذه كلمة مرور حساب Supabase الخاص بالموقع، وليست كلمة مرور Facebook.</p>
   </div>
 </section>
 
@@ -133,13 +136,21 @@ function msg(el,text,error=false){el.textContent=text;el.classList.toggle("error
 function configReady(){return ![SUPABASE_URL,SUPABASE_ANON_KEY,ADMIN_EMAIL].some(x=>x.startsWith("YOUR_"))}
 if(configReady() && window.supabase) supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-$("sendLink").onclick=async()=>{
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
   const email=$("email").value.trim().toLowerCase();
+  const password=$("password").value;
   if(!supabaseClient){msg($("loginMsg"),"إعدادات Supabase غير مكتملة. يلزم إعداد المشروع أولاً.",true);return}
+  if(!ADMIN_EMAIL || ADMIN_EMAIL.startsWith("YOUR_")){msg($("loginMsg"),"لم يتم تحديد بريد المدير في إعدادات الموقع بعد.",true);return}
   if(email!==ADMIN_EMAIL.toLowerCase()){msg($("loginMsg"),"هذا البريد غير مصرح له بالدخول.",true);return}
-  const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  msg($("loginMsg"),error?error.message:"تم إرسال رابط الدخول إلى بريدك. افتح الرسالة لإكمال الدخول.",!!error);
-};
+  const button=$("loginButton");button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
+  try{
+    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    msg($("loginMsg"),"تم تسجيل الدخول بنجاح.");
+  }catch(error){msg($("loginMsg"),error.message||"تعذر تسجيل الدخول. تحقق من البريد وكلمة السر.",true)}
+  finally{button.disabled=false;button.textContent="دخول"}
+});
 $("logout").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden")};
 $("nav").addEventListener("click",e=>{
   const b=e.target.closest("button[data-page]");if(!b)return;
