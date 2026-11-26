@@ -2,145 +2,203 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1264a3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140d">
 <title>PORTO FACEBOOK</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{--blue:#1264a3;--dark:#102a43;--bg:#f3f6fa;--card:#fff;--muted:#65758b;--line:#e4eaf1}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--dark)}
-header{background:linear-gradient(120deg,#0d477a,#1684c7);color:white;padding:24px 18px 28px}
-.wrap{max-width:980px;margin:auto;padding:0 14px}h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#e5f3ff}
-main{padding:18px 0 40px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 12px #102a4309}
-.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}
-.panel{margin-bottom:15px}.panel h2{font-size:18px;margin:0 0 13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cfd9e4;border-radius:10px;background:white;font:inherit;color:var(--dark)}
-button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font:inherit;font-weight:650;cursor:pointer}
-button.secondary{background:#eaf2f9;color:var(--blue)}button.danger{background:#fff0f0;color:#b42318}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650}
-.table-wrap{overflow:auto}.post-title{font-weight:700}.post-link{color:var(--blue);text-decoration:none}
-td:last-child button{white-space:nowrap;padding:9px 12px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:24px}
-.note{font-size:12px;color:var(--muted);line-height:1.7}
-.badge{display:inline-block;background:#e9f6ef;color:#167447;padding:3px 8px;border-radius:20px;font-size:11px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
-@media(max-width:850px){.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}h1{font-size:23px}.panel{padding:12px}}
+:root{--bg:#07110c;--panel:#101d15;--panel2:#14251b;--line:#263b2d;--green:#22c55e;--text:#eff8f1;--muted:#9ab0a0;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:#05210e;font-weight:750}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b1710;color:var(--text)}
+a{color:#86efac}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.7}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 70px #0007}
+.logo{font-size:25px;font-weight:900;letter-spacing:.5px}.green{color:var(--green)}.field{margin:16px 0}.field label{display:block;margin-bottom:7px;color:var(--muted);font-size:13px}
+#app{min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px max(18px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#0b1710;position:sticky;top:0;z-index:5}
+.layout{max-width:1200px;margin:auto;padding:22px 16px;display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content;position:sticky;top:88px}
+nav button{display:block;width:100%;text-align:right;background:transparent;color:var(--muted);margin:3px 0}
+nav button.active,nav button:hover{background:#183322;color:#d9fbe2}
+main{min-width:0}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.card small{color:var(--muted)}.value{font-size:27px;font-weight:850;margin-top:7px;direction:ltr;text-align:right}
+.panel{margin-bottom:14px}.panelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.page{display:none}.page.active{display:block}.status{padding:10px 12px;border-radius:10px;background:#14251b;color:#b9f6c9;margin:12px 0}
+.status.error{background:#35151d;color:#fecdd3}.chartbox{height:280px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.url{direction:ltr;text-align:left}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(3,1fr)}nav button{text-align:center}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.panelgrid{grid-template-columns:1fr}.top{padding:14px}.cards{gap:8px}.card{padding:13px}.value{font-size:22px}nav{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>PORTO FACEBOOK</h1><p>لوحة شخصية لمتابعة نمو صفحتك ومنشوراتك بشكل طبيعي</p></div></header>
-<main class="wrap">
-<section class="panel">
-<h2>الصفحة المرتبطة بالمشروع</h2>
-<div class="grid">
- <div><label>اسم الصفحة</label><div class="post-title">Gaming-world</div><a class="post-link" id="pageLink" href="https://www.facebook.com/share/1EVuwjEA8i/" target="_blank" rel="noopener">فتح صفحة Facebook ↗</a></div>
- <div><label>عدد المتابعين الحالي</label><div class="post-title"><span id="currentFollowers">989</span> متابعاً <span class="badge">آخر تسجيل</span></div><p class="note" id="currentFollowersDate">آخر تحديث: 2026-11-16</p></div>
- <div><label>المتابعون عند بداية المشروع</label><div class="post-title"><span id="baselineFollowers">989</span> متابعاً <span class="badge">خط البداية</span></div></div>
- <div style="grid-column:1/-1"><label for="pageUrl">رابط صفحة Facebook</label><input id="pageUrl" type="url" placeholder="https://www.facebook.com/..."><div class="actions"><button id="savePageUrl" type="button">حفظ رابط الصفحة</button></div><p class="note" id="pageUrlStatus">الرابط محفوظ على هذا الجهاز.</p></div>
-</div>
-<p class="note">تم اعتماد الأرقام الظاهرة في صورة الصفحة بتاريخ 16 نونبر 2026. يمكن تحديث عدد المتابعين يدوياً عند تغيره.</p>
+<section id="login">
+  <div class="loginbox">
+    <div class="logo">PORTO <span class="green">FACEBOOK</span></div>
+    <h2 style="margin-top:22px">دخول المدير</h2>
+    <p class="muted small">هذه لوحة خاصة. أدخل بريد المدير لتصلك رسالة دخول آمنة.</p>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+    <button id="sendLink" style="width:100%">إرسال رابط الدخول</button>
+    <div id="loginMsg" class="status small">يلزم إعداد Supabase قبل تفعيل تسجيل الدخول.</div>
+    <p class="small muted">لا تضع كلمة مرور Facebook أو رمز Meta هنا.</p>
+  </div>
 </section>
-<section class="stats">
- <div class="card stat"><small>المنشورات المسجلة</small><strong id="countPosts">0</strong></div>
- <div class="card stat"><small>مجموع المشاهدات</small><strong id="sumViews">0</strong></div>
- <div class="card stat"><small>مجموع التفاعلات</small><strong id="sumEng">0</strong></div>
- <div class="card stat"><small>مجموع المشاركات</small><strong id="sumShares">0</strong></div>
- <div class="card stat"><small>الزيادة منذ البداية</small><strong id="followerGrowth">0</strong><small id="followerGrowthPercent">0% نمو</small></div>
+
+<section id="app" class="hidden">
+<header class="top">
+  <div><div class="logo">PORTO <span class="green">FACEBOOK</span></div><div class="small muted">لوحة مراقبة الصفحة</div></div>
+  <div class="row" style="flex:0 1 auto"><span id="lastUpdated" class="small muted">لم يتم التحديث بعد</span><button id="refresh">تحديث الآن</button><button id="logout" style="background:#263b2d;color:#eff8f1">خروج</button></div>
+</header>
+<div class="layout">
+<nav id="nav">
+  <button class="active" data-page="overview">⌂ الرئيسية</button>
+  <button data-page="connect">↗ ربط الصفحة</button>
+  <button data-page="followers">♙ المتابعون</button>
+  <button data-page="views">◉ المشاهدات</button>
+  <button data-page="engagement">♥ التفاعلات</button>
+  <button data-page="comments">▤ التعليقات</button>
+</nav>
+<main>
+<section id="overview" class="page active">
+  <div class="heading"><h1>نظرة عامة</h1><span class="small muted">الصفحة: Rbi3ovech07</span></div>
+  <div class="cards">
+    <div class="card"><small>المتابعون</small><div class="value" id="vFollowers">—</div></div>
+    <div class="card"><small>المشاهدات</small><div class="value" id="vViews">—</div></div>
+    <div class="card"><small>التفاعلات</small><div class="value" id="vEngagement">—</div></div>
+    <div class="card"><small>التعليقات</small><div class="value" id="vComments">—</div></div>
+  </div>
+  <div class="panel"><h2>تطور إحصائيات الصفحة</h2><div class="chartbox"><canvas id="overviewChart"></canvas></div></div>
+  <div id="dataStatus" class="status small">لم يتم الاتصال بمصدر الإحصائيات بعد.</div>
 </section>
-<section class="panel">
-<h2>إضافة منشور أو Reel</h2>
-<form id="postForm">
- <div class="grid">
-  <div><label for="title">اسم المنشور / وصف مختصر</label><input id="title" required placeholder="مثلاً: فيديو جديد عن ..."></div>
-  <div><label for="url">رابط المنشور على Facebook</label><input id="url" type="url" required placeholder="https://www.facebook.com/..."></div>
-  <div><label for="kind">النوع</label><select id="kind"><option>Reel</option><option>منشور</option><option>فيديو</option><option>صورة</option></select></div>
-  <div><label for="date">تاريخ النشر</label><input id="date" type="date"></div>
- </div>
- <div class="actions"><button type="submit">+ إضافة المنشور</button></div>
-</form>
+<section id="connect" class="page">
+  <div class="heading"><h1>ربط صفحة Facebook</h1></div>
+  <div class="panel">
+    <h2>الصفحة المعتمدة</h2>
+    <label class="small muted">رابط صفحتك</label>
+    <input class="url" id="pageUrl" value="https://www.facebook.com/Rbi3ovech07" readonly>
+    <p><a href="https://www.facebook.com/Rbi3ovech07" target="_blank" rel="noopener">فتح الصفحة على Facebook ↗</a></p>
+    <div class="status small">الرابط محفوظ. جلب الإحصائيات يحتاج ربط Meta الرسمي من خلال خادم آمن وصلاحيات الصفحة.</div>
+  </div>
+  <div class="panel"><h2>حالة الربط</h2><p class="muted small">لن يتم وضع Page Access Token داخل هذا الملف. يجب حفظه في الخادم فقط، ثم يرسل الخادم الإحصائيات المسموح بها إلى هذه اللوحة.</p><div id="apiStatus" class="status small">مصدر البيانات غير مضبوط.</div></div>
 </section>
-<section class="panel">
-<h2>تسجيل الإحصائيات</h2>
-<p class="note">اختَر منشوراً لتحميل أرقامه المسجلة تلقائياً، ثم حدّثها حسب إحصائيات Facebook. يتم حفظها على هذا الجهاز فقط.</p>
-<div class="grid">
- <div><label for="pickPost">المنشور</label><select id="pickPost"><option value="">أضف منشوراً أولاً</option></select></div>
- <div><label for="views">المشاهدات</label><input id="views" type="number" min="0" value="0"></div>
- <div><label for="comments">التعليقات</label><input id="comments" type="number" min="0" value="0"></div>
- <div><label for="reactions">التفاعلات</label><input id="reactions" type="number" min="0" value="0"></div>
- <div><label for="shares">المشاركات</label><input id="shares" type="number" min="0" value="0"></div>
- </div>
- <div class="actions"><button id="saveStats" type="button">حفظ الإحصائيات</button></div>
+<section id="followers" class="page">
+  <div class="heading"><h1>إحصائيات المتابعين</h1></div>
+  <div class="cards"><div class="card"><small>العدد الحالي</small><div class="value" id="fFollowers">—</div></div></div>
+  <div class="panel"><h2>نمو المتابعين</h2><div class="chartbox"><canvas id="followersChart"></canvas></div></div>
 </section>
-<section class="panel">
-<h2>منشوراتي ومتابعة الأداء</h2>
-<div class="actions" style="margin:0 0 12px"><button id="deleteAllPosts" type="button" class="danger">حذف جميع المنشورات القديمة</button></div>
-<div class="table-wrap"><table><thead><tr><th>المنشور</th><th>النوع</th><th>المشاهدات</th><th>التعليقات</th><th>التفاعلات</th><th>المشاركات</th><th>إجراء</th></tr></thead><tbody id="postsBody"><tr><td colspan="7" class="empty">لا توجد منشورات بعد. أضف أول رابط للبدء.</td></tr></tbody></table></div>
+<section id="views" class="page">
+  <div class="heading"><h1>إحصائيات المشاهدات</h1></div>
+  <div class="cards"><div class="card"><small>إجمالي المشاهدات المتاح</small><div class="value" id="fViews">—</div></div></div>
+  <div class="panel"><h2>المشاهدات عبر الزمن</h2><div class="chartbox"><canvas id="viewsChart"></canvas></div></div>
 </section>
-<section class="panel">
-<h2>متابعة نمو الصفحة</h2>
-<div class="grid">
- <div><label for="followers">عدد المتابعين الحالي</label><input id="followers" type="number" min="0" value="989" placeholder="مثلاً 1250"></div>
- <div><label for="fDate">تاريخ تسجيل العدد (اختَر تاريخ اليوم للتحديث الحالي)</label><input id="fDate" type="date"></div>
- </div>
- <div class="actions"><button id="saveFollowers" type="button">حفظ عدد المتابعين</button><button id="export" type="button" class="secondary">تصدير نسخة احتياطية</button><button id="importBtn" type="button" class="secondary">استيراد نسخة</button><input id="importFile" type="file" accept="application/json" hidden></div>
- <p id="fHistory" class="note">لم يتم تسجيل عدد المتابعين بعد.</p>
+<section id="engagement" class="page">
+  <div class="heading"><h1>إحصائيات التفاعلات</h1></div>
+  <div class="cards"><div class="card"><small>إجمالي التفاعلات المتاح</small><div class="value" id="fEngagement">—</div></div></div>
+  <div class="panel"><h2>التفاعلات عبر الزمن</h2><div class="chartbox"><canvas id="engagementChart"></canvas></div></div>
 </section>
-<p class="note">تنبيه: هذه نسخة تجريبية شخصية. لا تطلب كلمة مرور Facebook ولا تنفذ مشاهدات أو إعجابات آلية. الأرقام تُسجَّل يدوياً، والبيانات محفوظة محلياً في متصفح هذا الجهاز.</p>
+<section id="comments" class="page">
+  <div class="heading"><h1>إحصائيات التعليقات</h1></div>
+  <div class="cards"><div class="card"><small>إجمالي التعليقات المتاح</small><div class="value" id="fComments">—</div></div></div>
+  <div class="panel"><h2>التعليقات عبر الزمن</h2><div class="chartbox"><canvas id="commentsChart"></canvas></div></div>
+</section>
 </main>
-<footer>PORTO FACEBOOK · نسخة تجريبية مستقلة عن PORTO SMM</footer>
+</div>
+<footer>PORTO FACEBOOK · البيانات الحقيقية تظهر بعد إعداد اتصال Meta الرسمي</footer>
+</section>
+
 <script>
-const $=id=>document.getElementById(id);
-const KEY='porto_facebook_v1';
-const PAGE_KEY='porto_facebook_page_url';
-const DEFAULT_PAGE_URL='https://www.facebook.com/share/1EVuwjEA8i/';
-let pageUrl=localStorage.getItem(PAGE_KEY)||DEFAULT_PAGE_URL;
-let data=load();
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY))||{posts:[],followers:[]};if(!Array.isArray(d.posts))d.posts=[];if(!Array.isArray(d.followers))d.followers=[];if(d.followers.length===0)d.followers.push({count:989,date:'2026-11-16'});return d}catch(e){return {posts:[],followers:[{count:989,date:'2026-11-16'}]}}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function num(v){return Math.max(0,Number(v)||0)}
-function fmt(v){return num(v).toLocaleString('en-US')}
-function render(){
- $('pageUrl').value=pageUrl;
- $('pageLink').href=pageUrl;
- $('countPosts').textContent=fmt(data.posts.length);
- $('sumViews').textContent=fmt(data.posts.reduce((s,p)=>s+num(p.views),0));
- $('sumEng').textContent=fmt(data.posts.reduce((s,p)=>s+num(p.comments)+num(p.reactions),0));
- $('sumShares').textContent=fmt(data.posts.reduce((s,p)=>s+num(p.shares),0));
- const selected=$('pickPost').value;
- $('pickPost').innerHTML=data.posts.length?data.posts.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join(''):'<option value="">أضف منشوراً أولاً</option>';
- if(data.posts.some(p=>p.id===selected)) $('pickPost').value=selected;
- $('postsBody').innerHTML=data.posts.length?data.posts.map(p=>`<tr><td><div class="post-title">${esc(p.title)}</div><a class="post-link" href="${esc(p.url)}" target="_blank" rel="noopener">فتح المنشور ↗</a></td><td>${esc(p.kind)}</td><td>${fmt(p.views)}</td><td>${fmt(p.comments)}</td><td>${fmt(p.reactions)}</td><td>${fmt(p.shares)}</td><td><button class="danger" type="button" data-delete-post="${esc(p.id)}">🗑 حذف هذا المنشور</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">لا توجد منشورات بعد. أضف أول رابط للبدء.</td></tr>';
- const last=data.followers.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
- if(last && document.activeElement!==$('followers')) $('followers').value=last.count;
- if(!$('fDate').value) $('fDate').value=new Date().toISOString().slice(0,10);
- const baseline=data.followers.length?num(data.followers.slice().sort((a,b)=>a.date.localeCompare(b.date))[0].count):989;
- $('currentFollowers').textContent=fmt(last?.count ?? baseline);
- $('currentFollowersDate').textContent='آخر تحديث: '+(last?.date ?? 'لا يوجد تسجيل');
- $('baselineFollowers').textContent=fmt(baseline);
- const growth=num(last?.count)-baseline;
- $('followerGrowth').textContent=(growth>=0?'+':'')+fmt(growth);
- const growthPercent=baseline>0?(growth/baseline)*100:0;
- $('followerGrowthPercent').textContent=(growthPercent>=0?'+':'')+growthPercent.toFixed(1)+'% مقارنة ببداية المشروع';
- $('fHistory').textContent=last?`آخر تسجيل: ${fmt(last.count)} متابع · ${last.date} | خط البداية: ${fmt(baseline)} | عدد السجلات: ${data.followers.length}`:'لم يتم تسجيل عدد المتابعين بعد.';
- document.querySelectorAll('[data-delete-post]').forEach(btn=>btn.onclick=()=>removePost(btn.getAttribute('data-delete-post')));
+/*
+  إعدادات مطلوبة قبل النشر:
+  1) ضع Supabase Project URL و anon key هنا (مفتاح anon فقط، لا تضع service_role).
+  2) ضع بريد المدير المسموح به.
+  3) أنشئ API خلفياً آمناً في STATS_API_URL. يجب أن يتحقق من JWT للمستخدم
+     وأن يتحقق من أن البريد هو بريد المدير، ثم يستدعي Meta Graph API من الخادم.
+  4) لا تضع Page Access Token أو App Secret في هذا الملف أبداً.
+*/
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL";
+const STATS_API_URL = "YOUR_SECURE_STATS_ENDPOINT";
+const PAGE_URL = "https://www.facebook.com/Rbi3ovech07";
+const AUTO_REFRESH_MS = 5 * 60 * 1000;
+
+const $ = id => document.getElementById(id);
+let supabaseClient = null, charts = {};
+const blank = "—";
+function fmt(v){return Number.isFinite(Number(v))?Number(v).toLocaleString("en-US"):blank}
+function msg(el,text,error=false){el.textContent=text;el.classList.toggle("error",error)}
+function configReady(){return ![SUPABASE_URL,SUPABASE_ANON_KEY,ADMIN_EMAIL].some(x=>x.startsWith("YOUR_"))}
+if(configReady() && window.supabase) supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+$("sendLink").onclick=async()=>{
+  const email=$("email").value.trim().toLowerCase();
+  if(!supabaseClient){msg($("loginMsg"),"إعدادات Supabase غير مكتملة. يلزم إعداد المشروع أولاً.",true);return}
+  if(email!==ADMIN_EMAIL.toLowerCase()){msg($("loginMsg"),"هذا البريد غير مصرح له بالدخول.",true);return}
+  const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  msg($("loginMsg"),error?error.message:"تم إرسال رابط الدخول إلى بريدك. افتح الرسالة لإكمال الدخول.",!!error);
+};
+$("logout").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden")};
+$("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-page]");if(!b)return;
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));
+});
+function makeChart(id,label,labels,values){
+  const canvas=$(id);if(!canvas)return;
+  if(charts[id])charts[id].destroy();
+  charts[id]=new Chart(canvas,{type:"line",data:{labels,datasets:[{label,data:values,borderColor:"#22c55e",backgroundColor:"rgba(34,197,94,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#eff8f1"}}},scales:{x:{ticks:{color:"#9ab0a0"},grid:{color:"#263b2d"}},y:{beginAtZero:true,ticks:{color:"#9ab0a0"},grid:{color:"#263b2d"}}}}});
 }
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('savePageUrl').onclick=()=>{const url=$('pageUrl').value.trim();if(!/^https:\/\/(www\.)?facebook\.com\//i.test(url)){alert('أدخل رابط صفحة Facebook صحيحاً يبدأ بـ https://www.facebook.com/');return}pageUrl=url;localStorage.setItem(PAGE_KEY,pageUrl);$('pageLink').href=pageUrl;$('pageUrlStatus').textContent='تم حفظ رابط الصفحة بنجاح.';alert('تم حفظ رابط الصفحة')};
-$('postForm').addEventListener('submit',e=>{e.preventDefault();const url=$('url').value.trim();if(!/^https:\/\/(www\.)?(facebook\.com|fb\.watch)\//i.test(url)){alert('أدخل رابط Facebook صحيحاً يبدأ بـ https://');return}
-data.posts.unshift({id:Date.now().toString(),title:$('title').value.trim(),url,kind:$('kind').value,date:$('date').value,views:0,comments:0,reactions:0,shares:0});e.target.reset();persist();loadSelectedStats()});
-function loadSelectedStats(){const p=data.posts.find(x=>x.id===$('pickPost').value);if(!p){['views','comments','reactions','shares'].forEach(k=>$(k).value=0);return}['views','comments','reactions','shares'].forEach(k=>$(k).value=num(p[k]));}
-$('pickPost').addEventListener('change',loadSelectedStats);
-$('saveStats').onclick=()=>{const p=data.posts.find(x=>x.id===$('pickPost').value);if(!p){alert('أضف منشوراً واختره أولاً');return}['views','comments','reactions','shares'].forEach(k=>p[k]=num($(k).value));persist();alert('تم حفظ الإحصائيات')};
-$('saveFollowers').onclick=()=>{const raw=$('followers').value.trim();if(raw===''){alert('أدخل عدد المتابعين الحالي');return}const count=Math.floor(Number(raw));if(!Number.isFinite(count)||count<0){alert('أدخل رقماً صحيحاً');return}const date=$('fDate').value||new Date().toISOString().slice(0,10);const idx=data.followers.findIndex(x=>x.date===date);if(idx>=0)data.followers[idx].count=count;else data.followers.push({count,date});data.followers.sort((a,b)=>a.date.localeCompare(b.date));try{localStorage.setItem(KEY,JSON.stringify(data));const check=JSON.parse(localStorage.getItem(KEY)||'{}');if(!check.followers||!check.followers.some(x=>x.date===date&&Number(x.count)===count))throw Error('verify');$('followers').value=String(count);$('fHistory').textContent=`تم حفظ ${fmt(count)} متابع بتاريخ ${date}. إجمالي السجلات: ${data.followers.length}`;render();$('followers').value=String(count);$('fDate').value=date;alert('تم حفظ العدد بنجاح بتاريخ '+date)}catch(e){alert('تعذر حفظ العدد في هذا المتصفح. تأكد من فتح الملف في نفس المتصفح وعدم استخدام وضع التصفح الخفي.')}};
-$('deleteAllPosts').onclick=()=>{if(!data.posts.length){alert('لا توجد منشورات لحذفها');return}if(confirm('هل أنت متأكد من حذف جميع المنشورات القديمة؟ لا يمكن التراجع عن هذا الحذف.')){data.posts=[];persist();loadSelectedStats();alert('تم حذف جميع المنشورات')}};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='porto-facebook-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.posts)||!Array.isArray(d.followers))throw Error();data=d;persist();alert('تم استيراد النسخة')}catch(err){alert('ملف النسخة غير صالح')}e.target.value=''};
-window.removePost=id=>{if(confirm('هل تريد حذف هذا المنشور نهائياً؟')){data.posts=data.posts.filter(p=>p.id!==id);persist()}};
-render();
-loadSelectedStats();
+function showData(d){
+  const keys=["followers","views","interactions","comments"];
+  $("vFollowers").textContent=$("fFollowers").textContent=fmt(d.followers);
+  $("vViews").textContent=$("fViews").textContent=fmt(d.views);
+  $("vEngagement").textContent=$("fEngagement").textContent=fmt(d.interactions);
+  $("vComments").textContent=$("fComments").textContent=fmt(d.comments);
+  const h=Array.isArray(d.history)?d.history:[];
+  const labels=h.map(x=>x.date||"");
+  const values=k=>h.map(x=>Number(x[k]||0));
+  makeChart("overviewChart","المتابعون",labels,values("followers"));
+  makeChart("followersChart","المتابعون",labels,values("followers"));
+  makeChart("viewsChart","المشاهدات",labels,values("views"));
+  makeChart("engagementChart","التفاعلات",labels,values("interactions"));
+  makeChart("commentsChart","التعليقات",labels,values("comments"));
+  const stamp=d.lastUpdated?new Date(d.lastUpdated):new Date();
+  $("lastUpdated").textContent="آخر تحديث: "+stamp.toLocaleString("ar-MA");
+}
+async function refreshStats(){
+  if(!supabaseClient||STATS_API_URL.startsWith("YOUR_")){msg($("dataStatus"),"التحديث الحقيقي غير مفعّل: يلزم إعداد Supabase وخادم Meta الآمن.",true);msg($("apiStatus"),"مصدر البيانات غير مضبوط.",true);return}
+  try{
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(!session){$("app").classList.add("hidden");$("login").classList.remove("hidden");return}
+    const res=await fetch(STATS_API_URL,{headers:{Authorization:"Bearer "+session.access_token}});
+    if(!res.ok)throw new Error("تعذر جلب البيانات ("+res.status+")");
+    const payload=await res.json();
+    if(!payload||typeof payload!=="object")throw new Error("صيغة بيانات غير صحيحة");
+    showData(payload);
+    msg($("dataStatus"),"تم جلب أحدث البيانات التي تتيحها Meta بنجاح.");
+    msg($("apiStatus"),"الاتصال بالخادم يعمل.");
+  }catch(err){msg($("dataStatus"),err.message||"فشل التحديث",true)}
+}
+$("refresh").onclick=refreshStats;
+async function start(){
+  if(!supabaseClient)return;
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(session){
+    const email=(session.user.email||"").toLowerCase();
+    if(email!==ADMIN_EMAIL.toLowerCase()){await supabaseClient.auth.signOut();return}
+    $("login").classList.add("hidden");$("app").classList.remove("hidden");refreshStats();
+    setInterval(refreshStats,AUTO_REFRESH_MS);
+  }
+  supabaseClient.auth.onAuthStateChange((_event,session)=>{
+    if(session&&(session.user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+      $("login").classList.add("hidden");$("app").classList.remove("hidden");refreshStats();
+    }else if(!session){$("app").classList.add("hidden");$("login").classList.remove("hidden")}
+  });
+}
+start();
 </script>
-</body></html>
+</body>
+</html>
