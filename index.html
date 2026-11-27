@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,134 +8,532 @@
   <title>PORTO-FACEBOOK</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root{--bg:#07140d;--panel:#102219;--panel2:#142c1e;--green:#20c46b;--text:#f3fff7;--muted:#a9c3b2;--line:#284735;--red:#ff7777}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#153b27 0,#07140d 48%);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}
-    .wrap{width:min(1100px,94%);margin:auto;padding:28px 0 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#27db7c,#08743b);display:grid;place-items:center;font-weight:900;color:#052111;font-size:22px;box-shadow:0 8px 30px #20c46b33}
-    h1{font-size:clamp(23px,4vw,34px);margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
-    .pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px}
-    .panel{background:linear-gradient(145deg,#102219f2,#0d1c14f2);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003;margin-bottom:18px}
-    .panel h2{font-size:19px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.num{font-size:27px;font-weight:800;margin-top:8px;direction:ltr;text-align:right}
-    .row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:190px}label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
-    input{width:100%;background:#07140d;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--green)}
-    button{border:0;border-radius:11px;padding:12px 18px;background:var(--green);color:#062012;font-weight:800;font:inherit;cursor:pointer}button.secondary{background:#203d2c;color:var(--text);border:1px solid var(--line)}button.danger{background:#522626;color:#ffecec}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.notice{color:var(--muted);font-size:13px;line-height:1.8}.status{padding:11px 13px;border-radius:11px;background:#10291b;color:#b9f6d0;border:1px solid #28583b;margin-top:12px;white-space:pre-wrap}.status.err{background:#351919;color:#ffd1d1;border-color:#703232}
-    .hidden{display:none!important}.foot{text-align:center;color:#7f9b89;font-size:12px;margin-top:25px}
-    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.num{font-size:22px}}
+    :root {
+      --bg:#07140d;
+      --panel:#102219;
+      --panel2:#142c1e;
+      --green:#20c46b;
+      --text:#f3fff7;
+      --muted:#a9c3b2;
+      --line:#284735;
+    }
+    * {box-sizing:border-box}
+    body {
+      margin:0;
+      background:radial-gradient(circle at top,#153b27 0,#07140d 48%);
+      font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+      color:var(--text);
+      min-height:100vh;
+    }
+    .wrap {width:min(1100px,94%);margin:auto;padding:28px 0 50px}
+    .top {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+    .brand {display:flex;align-items:center;gap:12px}
+    .logo {
+      width:48px;height:48px;border-radius:15px;
+      background:linear-gradient(135deg,#27db7c,#08743b);
+      display:grid;place-items:center;font-weight:900;color:#052111;
+      font-size:22px;box-shadow:0 8px 30px #20c46b33
+    }
+    h1 {font-size:clamp(23px,4vw,34px);margin:0}
+    .sub {color:var(--muted);font-size:13px;margin-top:4px}
+    .pill {border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px}
+    .panel {
+      background:linear-gradient(145deg,#102219f2,#0d1c14f2);
+      border:1px solid var(--line);border-radius:20px;padding:22px;
+      box-shadow:0 18px 50px #0003;margin-bottom:18px
+    }
+    .panel h2 {font-size:19px;margin:0 0 16px}
+    .grid {display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .stat {background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .stat small {color:var(--muted)}
+    .num {font-size:27px;font-weight:800;margin-top:8px;direction:ltr;text-align:right}
+    .row {display:flex;gap:12px;flex-wrap:wrap}
+    .field {flex:1;min-width:190px}
+    label {display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
+    input {
+      width:100%;background:#07140d;border:1px solid var(--line);
+      border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none
+    }
+    input:focus {border-color:var(--green)}
+    button {
+      border:0;border-radius:11px;padding:12px 18px;
+      background:var(--green);color:#062012;font-weight:800;
+      font:inherit;cursor:pointer
+    }
+    button.secondary {background:#203d2c;color:var(--text);border:1px solid var(--line)}
+    button.danger {background:#522626;color:#ffecec}
+    button:disabled {opacity:.55;cursor:not-allowed}
+    .actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .notice {color:var(--muted);font-size:13px;line-height:1.8}
+    .status {
+      padding:11px 13px;border-radius:11px;background:#10291b;
+      color:#b9f6d0;border:1px solid #28583b;margin-top:12px;white-space:pre-wrap
+    }
+    .status.err {background:#351919;color:#ffd1d1;border-color:#703232}
+    .hidden {display:none!important}
+    .foot {text-align:center;color:#7f9b89;font-size:12px;margin-top:25px}
+    @media(max-width:760px) {
+      .grid {grid-template-columns:repeat(2,1fr)}
+      .panel {padding:17px}
+    }
+    @media(max-width:390px) {
+      .grid {grid-template-columns:1fr 1fr}
+      .num {font-size:22px}
+    }
   </style>
 </head>
 <body>
 <div class="wrap">
+
   <header class="top">
-    <div class="brand"><div class="logo">P</div><div><h1>PORTO-FACEBOOK</h1><div class="sub">لوحة متابعة إحصائيات صفحتك</div></div></div>
-    <div class="pill" id="connection">غير متصل</div>
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>PORTO-FACEBOOK</h1>
+        <div class="sub">لوحة متابعة إحصائيات صفحتك</div>
+      </div>
+    </div>
+    <div class="pill" id="connection">جاري الاتصال...</div>
   </header>
 
   <section class="panel" id="authPanel">
     <h2>تسجيل الدخول</h2>
-    <p class="notice">أنشئ حساباً خاصاً بك أو سجّل الدخول. لا تشارك كلمة المرور أو مفاتيح الإدارة مع أي شخص.</p>
+    <p class="notice">
+      حساب خاص بك لمتابعة إحصائيات صفحتك.
+      حافظ على سرية كلمة المرور.
+    </p>
+
     <div class="row">
-      <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-      <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" autocomplete="email"
+          placeholder="name@example.com">
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input id="password" type="password"
+          autocomplete="current-password" placeholder="كلمة المرور">
+      </div>
     </div>
-    <div class="actions"><button id="signIn">دخول</button><button class="secondary" id="signUp">إنشاء حساب</button></div>
+
+    <div class="actions">
+      <button id="signIn">دخول</button>
+      <button class="secondary" id="signUp">إنشاء حساب</button>
+    </div>
+
     <div id="authMsg" class="status hidden"></div>
   </section>
 
   <main id="dashboard" class="hidden">
+
     <section class="panel">
-      <div class="row" style="justify-content:space-between;align-items:center"><h2>إحصائيات الصفحة</h2><span class="pill" id="updated">لم يتم التحديث بعد</span></div>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2>إحصائيات الصفحة</h2>
+        <span class="pill" id="updated">لم يتم التحديث بعد</span>
+      </div>
+
       <div class="grid">
-        <div class="stat"><small>المتابعون</small><div class="num" id="followers">0</div></div>
-        <div class="stat"><small>الإعجابات</small><div class="num" id="likes">0</div></div>
-        <div class="stat"><small>المنشورات</small><div class="num" id="posts">0</div></div>
-        <div class="stat"><small>التفاعلات</small><div class="num" id="reactions">0</div></div>
+        <div class="stat">
+          <small>المتابعون</small>
+          <div class="num" id="followers">0</div>
+        </div>
+        <div class="stat">
+          <small>الإعجابات</small>
+          <div class="num" id="likes">0</div>
+        </div>
+        <div class="stat">
+          <small>المنشورات</small>
+          <div class="num" id="posts">0</div>
+        </div>
+        <div class="stat">
+          <small>التفاعلات</small>
+          <div class="num" id="reactions">0</div>
+        </div>
       </div>
     </section>
 
     <section class="panel">
       <h2>تحديث الأرقام</h2>
-      <p class="notice">أدخل الأرقام التي حصلت عليها من إحصائيات صفحتك. هذه الخانات لا تسحب بيانات Facebook تلقائياً؛ جلب البيانات الحقيقية يحتاج ربطاً رسمياً عبر Meta Graph API وصلاحيات الصفحة.</p>
+
+      <p class="notice">
+        أدخل الأرقام من إحصائيات صفحتك.
+        جلب بيانات Facebook الحقيقية تلقائياً يحتاج
+        ربطاً رسمياً عبر Meta Graph API وصلاحيات الصفحة.
+      </p>
+
       <div class="row">
-        <div class="field"><label for="fInput">عدد المتابعين</label><input id="fInput" type="number" min="0" step="1" value="0"></div>
-        <div class="field"><label for="lInput">عدد الإعجابات</label><input id="lInput" type="number" min="0" step="1" value="0"></div>
-        <div class="field"><label for="pInput">عدد المنشورات</label><input id="pInput" type="number" min="0" step="1" value="0"></div>
-        <div class="field"><label for="rInput">عدد التفاعلات</label><input id="rInput" type="number" min="0" step="1" value="0"></div>
+        <div class="field">
+          <label for="fInput">عدد المتابعين</label>
+          <input id="fInput" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="lInput">عدد الإعجابات</label>
+          <input id="lInput" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="pInput">عدد المنشورات</label>
+          <input id="pInput" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="rInput">عدد التفاعلات</label>
+          <input id="rInput" type="number" min="0" step="1" value="0">
+        </div>
       </div>
-      <div class="actions"><button id="saveStats">حفظ الإحصائيات</button><button class="secondary" id="refresh">إعادة تحميل</button><button class="danger" id="signOut">تسجيل الخروج</button></div>
+
+      <div class="actions">
+        <button id="saveStats">حفظ الإحصائيات</button>
+        <button class="secondary" id="refresh">إعادة تحميل</button>
+        <button class="danger" id="signOut">تسجيل الخروج</button>
+      </div>
+
       <div id="appMsg" class="status hidden"></div>
     </section>
+
   </main>
-  <div class="foot">PORTO-FACEBOOK · بياناتك محفوظة في مشروع Supabase الخاص بك</div>
+
+  <div class="foot">
+    PORTO-FACEBOOK · بياناتك محفوظة في مشروع Supabase الخاص بك
+  </div>
+
 </div>
+
 <script>
 (() => {
-  // رابط مشروعك معروف من عنوان لوحة Supabase. أضف anon public key مكان النص أدناه.
-  const SUPABASE_URL = "https://gqgxaqvlmygujbktbjkn.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_C_VnDPX-qnBC4Ng7PmtqJA_KZN4dXws";
+  "use strict";
+
+  // إعدادات Supabase الحالية
+  const SUPABASE_URL =
+    "https://gqgxaqvlmygujbktbjkn.supabase.co";
+
+  const SUPABASE_ANON_KEY =
+    "sb_publishable_C_VnDPX-qnBC4Ng7PmtqJA_KZN4dXws";
+
   const $ = id => document.getElementById(id);
-  const show = (el, msg, error=false) => { el.textContent=msg; el.classList.remove("hidden"); el.classList.toggle("err",error); };
+
+  const show = (el, msg, error = false) => {
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    el.classList.toggle("err", error);
+  };
+
   const hide = el => el.classList.add("hidden");
-  const validConfig = SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_");
-  if (!window.supabase || !validConfig) {
-    $("connection").textContent = "ينتظر مفتاح Supabase";
-    show($("authMsg"), "أكمل الإعداد: افتح Supabase > Project Settings > API Keys، وانسخ مفتاح publishable (أو anon القديم) وضعه مكان sb_publishable_C_VnDPX-qnBC4Ng7PmtqJA_KZN4dXws في هذا الملف. لا تستخدم service_role أو secret key.", true);
+
+  const authMessage = $("authMsg");
+  const appMessage = $("appMsg");
+
+  if (!window.supabase) {
+    $("connection").textContent = "خطأ في مكتبة Supabase";
+    show(authMessage, "تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت.", true);
     return;
   }
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    $("connection").textContent = "إعدادات ناقصة";
+    show(authMessage, "تحقق من إعدادات الاتصال بـ Supabase.", true);
+    return;
+  }
+
+  // حفظ الجلسة تلقائياً على الجهاز
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+
   let currentRow = null;
+  let loading = false;
+
+  // رابط العودة للموقع الحالي بدلاً من localhost
+  const getRedirectUrl = () => {
+    return window.location.origin + window.location.pathname;
+  };
+
+  function renderSession(session) {
+    const loggedIn = !!session;
+
+    $("authPanel").classList.toggle("hidden", loggedIn);
+    $("dashboard").classList.toggle("hidden", !loggedIn);
+
+    $("connection").textContent =
+      loggedIn ? "متصل بحسابك" : "غير متصل";
+
+    if (!loggedIn) {
+      currentRow = null;
+    }
+  }
 
   async function loadStats() {
-    const {data:userData,error:userError}=await client.auth.getUser();
-    if(userError || !userData.user) return;
-    const {data,error}=await client.from("facebook_stats").select("*").eq("user_id",userData.user.id).order("created_at",{ascending:false}).limit(1);
-    if(error) throw error;
-    currentRow=data && data.length ? data[0] : null;
-    const v=currentRow || {followers_count:0,likes_count:0,posts_count:0,reactions_count:0};
-    $("followers").textContent=Number(v.followers_count||0).toLocaleString("en-US");
-    $("likes").textContent=Number(v.likes_count||0).toLocaleString("en-US");
-    $("posts").textContent=Number(v.posts_count||0).toLocaleString("en-US");
-    $("reactions").textContent=Number(v.reactions_count||0).toLocaleString("en-US");
-    $("fInput").value=v.followers_count||0; $("lInput").value=v.likes_count||0;
-    $("pInput").value=v.posts_count||0; $("rInput").value=v.reactions_count||0;
-    $("updated").textContent=currentRow?.last_updated ? "آخر تحديث: "+new Date(currentRow.last_updated).toLocaleString("ar") : "لا توجد بيانات محفوظة";
+    const { data: userData, error: userError } =
+      await client.auth.getUser();
+
+    if (userError) throw userError;
+
+    const user = userData.user;
+
+    if (!user) return;
+
+    const { data, error } = await client
+      .from("facebook_stats")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(1);
+
+    if (error) throw error;
+
+    currentRow = data && data.length ? data[0] : null;
+
+    const v = currentRow || {
+      followers_count: 0,
+      likes_count: 0,
+      posts_count: 0,
+      reactions_count: 0
+    };
+
+    $("followers").textContent =
+      Number(v.followers_count || 0).toLocaleString("en-US");
+
+    $("likes").textContent =
+      Number(v.likes_count || 0).toLocaleString("en-US");
+
+    $("posts").textContent =
+      Number(v.posts_count || 0).toLocaleString("en-US");
+
+    $("reactions").textContent =
+      Number(v.reactions_count || 0).toLocaleString("en-US");
+
+    $("fInput").value = v.followers_count || 0;
+    $("lInput").value = v.likes_count || 0;
+    $("pInput").value = v.posts_count || 0;
+    $("rInput").value = v.reactions_count || 0;
+
+    $("updated").textContent = currentRow?.last_updated
+      ? "آخر تحديث: " + new Date(currentRow.last_updated).toLocaleString("ar")
+      : "لا توجد بيانات محفوظة";
   }
+
   async function syncSession() {
-    const {data:{session}}=await client.auth.getSession();
-    $("authPanel").classList.toggle("hidden",!!session);
-    $("dashboard").classList.toggle("hidden",!session);
-    $("connection").textContent=session ? "متصل بحسابك" : "غير متصل";
-    if(session) { try { await loadStats(); } catch(e) { show($("appMsg"),"تعذر تحميل البيانات: "+e.message,true); } }
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    renderSession(data.session);
+
+    if (data.session) {
+      await loadStats();
+    }
   }
-  $("signIn").onclick=async()=>{
-    hide($("authMsg"));
-    const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-    if(error) show($("authMsg"),error.message,true); else await syncSession();
+
+  // تسجيل الدخول
+  $("signIn").onclick = async () => {
+    if (loading) return;
+
+    hide(authMessage);
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (!email || !password) {
+      show(authMessage, "أدخل البريد الإلكتروني وكلمة المرور.", true);
+      return;
+    }
+
+    loading = true;
+    $("signIn").disabled = true;
+
+    try {
+      const { error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      await syncSession();
+
+    } catch (e) {
+      show(authMessage, "تعذر تسجيل الدخول: " + e.message, true);
+    } finally {
+      loading = false;
+      $("signIn").disabled = false;
+    }
   };
-  $("signUp").onclick=async()=>{
-    hide($("authMsg"));
-    const {data,error}=await client.auth.signUp({email:$("email").value.trim(),password:$("password").value});
-    if(error) show($("authMsg"),error.message,true);
-    else show($("authMsg"),data.session?"تم إنشاء الحساب وتسجيل الدخول.":"تم إرسال رسالة تأكيد إلى بريدك الإلكتروني إذا كان تأكيد البريد مفعلاً.");
-    await syncSession();
+
+  // إنشاء حساب جديد مع رابط تأكيد صحيح
+  $("signUp").onclick = async () => {
+    if (loading) return;
+
+    hide(authMessage);
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (!email || !password) {
+      show(authMessage, "أدخل البريد الإلكتروني وكلمة المرور.", true);
+      return;
+    }
+
+    if (password.length < 6) {
+      show(authMessage, "كلمة المرور يجب ألا تقل عن 6 أحرف.", true);
+      return;
+    }
+
+    loading = true;
+    $("signUp").disabled = true;
+
+    try {
+      const { data, error } = await client.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          emailRedirectTo: getRedirectUrl()
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        show(authMessage, "تم إنشاء الحساب بنجاح.");
+        await syncSession();
+      } else {
+        show(
+          authMessage,
+          "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد، وستعود إلى موقع PORTO-FACEBOOK."
+        );
+      }
+
+    } catch (e) {
+      show(authMessage, "تعذر إنشاء الحساب: " + e.message, true);
+    } finally {
+      loading = false;
+      $("signUp").disabled = false;
+    }
   };
-  $("saveStats").onclick=async()=>{
-    try{
-      const vals=["fInput","lInput","pInput","rInput"].map(id=>Number($(id).value));
-      if(vals.some(v=>!Number.isSafeInteger(v)||v<0)) throw new Error("أدخل أعداداً صحيحة غير سالبة.");
-      const {data:{user},error:ue}=await client.auth.getUser(); if(ue||!user) throw new Error("سجّل الدخول أولاً.");
-      const payload={user_id:user.id,followers_count:vals[0],likes_count:vals[1],posts_count:vals[2],reactions_count:vals[3],last_updated:new Date().toISOString()};
+
+  // حفظ الإحصائيات
+  $("saveStats").onclick = async () => {
+    if (loading) return;
+
+    hide(appMessage);
+
+    try {
+      const vals = [
+        "fInput",
+        "lInput",
+        "pInput",
+        "rInput"
+      ].map(id => Number($(id).value));
+
+      if (vals.some(v => !Number.isSafeInteger(v) || v < 0)) {
+        throw new Error("أدخل أعداداً صحيحة غير سالبة.");
+      }
+
+      const { data: userData, error: userError } =
+        await client.auth.getUser();
+
+      if (userError) throw userError;
+
+      const user = userData.user;
+
+      if (!user) {
+        throw new Error("سجّل الدخول أولاً.");
+      }
+
+      const payload = {
+        user_id: user.id,
+        followers_count: vals[0],
+        likes_count: vals[1],
+        posts_count: vals[2],
+        reactions_count: vals[3],
+        last_updated: new Date().toISOString()
+      };
+
       let result;
-      if(currentRow) result=await client.from("facebook_stats").update(payload).eq("id",currentRow.id).select().single();
-      else result=await client.from("facebook_stats").insert(payload).select().single();
-      if(result.error) throw result.error;
-      currentRow=result.data; await loadStats(); show($("appMsg"),"تم حفظ الإحصائيات بنجاح.");
-    }catch(e){show($("appMsg"),"تعذر الحفظ: "+e.message,true);}
+
+      if (currentRow) {
+        result = await client
+          .from("facebook_stats")
+          .update(payload)
+          .eq("id", currentRow.id)
+          .eq("user_id", user.id)
+          .select()
+          .single();
+      } else {
+        result = await client
+          .from("facebook_stats")
+          .insert(payload)
+          .select()
+          .single();
+      }
+
+      if (result.error) throw result.error;
+
+      currentRow = result.data;
+
+      await loadStats();
+
+      show(appMessage, "تم حفظ الإحصائيات بنجاح.");
+
+    } catch (e) {
+      show(appMessage, "تعذر الحفظ: " + e.message, true);
+    }
   };
-  $("refresh").onclick=async()=>{try{await loadStats();show($("appMsg"),"تم تحديث العرض من قاعدة البيانات.");}catch(e){show($("appMsg"),e.message,true);}};
-  $("signOut").onclick=async()=>{const {error}=await client.auth.signOut();if(error)show($("appMsg"),error.message,true);else{hide($("appMsg"));await syncSession();}};
-  client.auth.onAuthStateChange(()=>syncSession());
-  syncSession();
+
+  // إعادة تحميل البيانات
+  $("refresh").onclick = async () => {
+    try {
+      hide(appMessage);
+      await loadStats();
+      show(appMessage, "تم تحديث العرض من قاعدة البيانات.");
+    } catch (e) {
+      show(appMessage, "تعذر التحديث: " + e.message, true);
+    }
+  };
+
+  // تسجيل الخروج
+  $("signOut").onclick = async () => {
+    try {
+      const { error } = await client.auth.signOut();
+
+      if (error) throw error;
+
+      hide(appMessage);
+      renderSession(null);
+
+    } catch (e) {
+      show(appMessage, "تعذر تسجيل الخروج: " + e.message, true);
+    }
+  };
+
+  // متابعة تغير حالة تسجيل الدخول
+  client.auth.onAuthStateChange((event, session) => {
+    renderSession(session);
+
+    // تنفيذ عمليات قاعدة البيانات بعد انتهاء callback
+    if (session) {
+      setTimeout(async () => {
+        try {
+          await loadStats();
+        } catch (e) {
+          show(appMessage, "تعذر تحميل البيانات: " + e.message, true);
+        }
+      }, 0);
+    }
+  });
+
+  // فحص الجلسة عند فتح الموقع
+  syncSession().catch(e => {
+    $("connection").textContent = "تعذر الاتصال";
+    show(authMessage, "خطأ في الاتصال: " + e.message, true);
+  });
+
 })();
 </script>
 </body>
